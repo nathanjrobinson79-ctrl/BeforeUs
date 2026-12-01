@@ -7,8 +7,8 @@
         {
             "type": "editor-browser",
             "request": "launch",
-            "name": "Launch Integrated Browser against localhost",
-            "url": "http://beforeus.com.au",
+            "name": "Launch Integrated Browser against GitHub Pages",
+            "url": "https://nathanjrobinson79-ctrl.github.io/BeforeUs/",
             "webRoot": "${workspaceFolder}"
         }
     ]
