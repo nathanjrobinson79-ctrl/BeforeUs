@@ -1,4 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
@@ -80,7 +135,7 @@ p { margin: 0 0 18px; }
 .button-row { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
 
 .home-hero { position: relative; display: flex; min-height: min(690px, calc(100vh - 82px)); align-items: center; overflow: hidden; color: var(--white); background: var(--forest-deep); }
-.home-hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,36,29,.92) 0%, rgba(13,36,29,.76) 47%, rgba(13,36,29,.21) 100%), url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2000&q=85') center 53%/cover; content: ''; }
+.home-hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,36,29,.92) 0%, rgba(13,36,29,.76) 47%, rgba(13,36,29,.21) 100%), url('../images/hero-writing.jpg') center 53%/cover no-repeat; content: ''; }
 .hero-inner { position: relative; display: grid; width: min(var(--content), calc(100% - 48px)); min-height: 560px; margin: auto; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr); gap: 50px; }
 .home-copy { max-width: 680px; padding: 70px 0; }
 .home-copy h1 { max-width: 650px; color: var(--white); }
@@ -202,8 +257,6 @@ p { margin: 0 0 18px; }
 .footer-bottom { display: flex; padding-top: 18px; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(255,255,255,.18); font-size: 11px; }
 .footer-bottom a { color: inherit; }
 
-.fade-in { animation: rise-in .7s ease both; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 @media (max-width: 1020px) {
