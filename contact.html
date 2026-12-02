@@ -17,17 +17,19 @@
         <div><h3>Email</h3><p><a href="mailto:beforeusancestry@gmail.com">beforeusancestry@gmail.com</a></p></div>
         <div><h3>What to include</h3><p>The place, approximate period and type of story you are curious about can help us understand your enquiry. It is fine if dates are uncertain.</p></div>
         <div><h3>Please keep it private</h3><p>Do not include identity documents, financial details, or sensitive information about living relatives in this initial enquiry.</p></div>
-        <div class="callout"><h3>Your information</h3><p>The form prepares an email in your email app. It does not send anything until you review and send that email. You can also email us directly; do not include sensitive details about living relatives.</p></div>
+        <div class="callout"><h3>Your information</h3><p>Submitting this form sends your enquiry directly to Before Us. Do not include sensitive details about living relatives.</p></div>
       </aside>
       <form id="enquiry-form" method="post" novalidate>
         <noscript><p class="callout">The form is disabled when JavaScript is unavailable. Use the business’s verified contact details to enquire.</p></noscript>
         <fieldset class="form-grid" disabled>
+          <input type="hidden" name="_subject" value="Website enquiry">
+          <input type="hidden" name="_template" value="table">
           <div class="form-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
           <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
           <div class="form-field full"><label for="interest">What would you like to explore?</label><select id="interest" name="interest" required><option value="">Choose an area</option><option>Family-tree research</option><option>Family-history narrative</option><option>Historical-record search</option><option>Research review</option><option>Heirloom history book</option><option>Not sure yet</option></select></div>
           <div class="form-field full"><label for="package">Package of interest <span style="font-weight:400">(optional)</span></label><select id="package" name="package"><option value="">No preference yet</option><option>Introductory</option><option>Standard</option><option>Premium</option></select></div>
           <div class="form-field full"><label for="message">A brief note about your question</label><textarea id="message" name="message" maxlength="2500" required aria-describedby="message-note"></textarea><small id="message-note">Please avoid sensitive details about living people. Maximum 2,500 characters.</small></div>
-          <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_honey" tabindex="-1" autocomplete="off"></div>
           <div class="form-field full"><label class="form-consent"><input type="checkbox" name="privacy-consent" required><span>I have read the <a href="privacy.html">privacy policy</a> and consent to Before Us using these details to respond to my enquiry.</span></label></div>
           <div class="form-field full"><button class="button button-dark" type="submit">Send an enquiry</button><p class="form-status" role="status" aria-live="polite"></p></div>
         </fieldset>

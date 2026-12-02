@@ -32,17 +32,11 @@ The site has no build step: its publish directory is the repository root, and th
 4. If the provider offers a not-found or error-page setting, select `404.html`.
 5. After deployment, test all ten pages, responsive navigation and the form on the provider's domain. Replace the placeholder canonical URLs and sitemap origin with that exact HTTPS domain.
 
-## Enquiry form setup
+## Enquiry form
 
-By default, the contact form opens the visitor's email app with their details addressed to `beforeusancestry@gmail.com`. It does not send the message; the visitor must review and send it from their email app.
+The contact form submits directly from the page to FormSubmit's AJAX endpoint, which delivers enquiries to `beforeusancestry@gmail.com`. FormSubmit may require the email owner to confirm the address when the first enquiry is submitted. The form endpoint is public and contains no credentials.
 
-To send enquiries directly from the site instead, choose a reputable hosted form provider (for example Formspree) or a serverless endpoint managed on your hosting platform:
-
-1. Create a form with the provider and verify your business email and published domain.
-2. Configure spam protection, rate limiting, email notifications and data-retention controls in the provider dashboard. Prefer a CAPTCHA or equivalent managed challenge where appropriate.
-3. In `assets/js/site.js`, set `FORM_ENDPOINT` to the provider's HTTPS submission endpoint. The public form endpoint is not a secret; **never put API keys, passwords or private credentials in browser code**.
-4. Keep the form's `_gotcha` honeypot field enabled. Test a valid submission, invalid fields, provider errors, spam controls and mobile layout before launch.
-5. Update the privacy notice and consent language to identify the actual provider, data collected, purpose, retention and contact details. Obtain independent privacy/legal advice for the business's circumstances.
+The form uses FormSubmit's `_honey` honeypot field. Configure and test the provider's spam controls, email delivery and data handling before relying on the form. The privacy notice should reflect the provider's current practices and the business's retention arrangements.
 
 Do not request sensitive identity documents or detailed information about living relatives in the initial enquiry. Collect only what is needed and agree on a secure transfer method before sharing research materials.
 

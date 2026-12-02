@@ -52,7 +52,7 @@
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
     const fields = form.querySelector('fieldset');
-    const FORM_ENDPOINT = '';
+    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
     const requestedPackage = new URLSearchParams(window.location.search).get('package');
     const packageField = form.querySelector('#package');
 
@@ -68,19 +68,6 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
-      if (!FORM_ENDPOINT) {
-        const message = Array.from(new FormData(form).entries())
-          .filter(([, value]) => typeof value === 'string' && value.trim())
-          .map(([name, value]) => `${name}: ${value}`)
-          .join('\n');
-        const subject = encodeURIComponent('Website enquiry');
-        const body = encodeURIComponent(message);
-        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-        status.textContent = `Your email app should open with your enquiry addressed to ${CONTACT_EMAIL}. Send the message there to complete your enquiry.`;
-        status.classList.remove('error');
-        return;
-      }
 
       if (!FORM_ENDPOINT.startsWith('https://')) {
         status.textContent = `The form endpoint must use HTTPS. Please email ${CONTACT_EMAIL} for help.`;
