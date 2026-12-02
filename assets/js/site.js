@@ -52,7 +52,7 @@
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
     const fields = form.querySelector('fieldset');
-    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`;
+    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
     const requestedPackage = new URLSearchParams(window.location.search).get('package');
     const packageField = form.querySelector('#package');
 
@@ -82,16 +82,28 @@
       submit.textContent = 'Sending…';
 
       try {
+        const formData = new URLSearchParams();
+        new FormData(form).forEach((value, name) => {
+          if (typeof value === 'string') formData.append(name, value);
+        });
+        formData.set('_replyto', String(formData.get('email') || ''));
+
         const response = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          body: new FormData(form),
+          body: formData,
           headers: { Accept: 'application/json' }
         });
-        if (!response.ok) throw new Error(`Form provider returned ${response.status}`);
+        const result = await response.json();
+        if (!response.ok || !result || typeof result !== 'object' ||
+            (result.success !== true && result.success !== 'true')) {
+          const providerMessage = result && typeof result.message === 'string' ? result.message.trim() : '';
+          throw new Error(providerMessage || 'The email service did not accept your enquiry.');
+        }
         form.reset();
         status.textContent = 'Thank you. Your enquiry has been sent.';
-      } catch {
-        status.textContent = `We could not send your enquiry. Please try again later or email ${CONTACT_EMAIL} instead.`;
+      } catch (error) {
+        const reason = error instanceof Error ? ` ${error.message}` : '';
+        status.textContent = `We could not confirm delivery.${reason} Please try again later or email ${CONTACT_EMAIL} instead.`;
         status.classList.add('error');
       } finally {
         submit.disabled = false;
