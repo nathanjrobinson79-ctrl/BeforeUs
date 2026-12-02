@@ -243,8 +243,6 @@ p { margin: 0 0 18px; }
 .form-consent input { margin-top: 5px; accent-color: var(--forest); }
 .form-status { min-height: 24px; color: var(--forest); font-size: 14px; }
 .form-status.error { color: #982f26; }
-.honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
-
 .site-footer { padding: 56px 0 22px; color: rgba(255,254,250,.76); background: var(--forest-deep); }
 .footer-grid { display: grid; padding-bottom: 38px; grid-template-columns: 1.5fr 1fr 1fr; gap: 42px; }
 .footer-brand { color: var(--white); }

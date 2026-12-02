@@ -36,7 +36,7 @@ The site has no build step: its publish directory is the repository root, and th
 
 The contact form submits directly from the page to FormSubmit's AJAX endpoint, which delivers enquiries to `beforeusancestry@gmail.com`. FormSubmit may require the email owner to confirm the address when the first enquiry is submitted. The form endpoint is public and contains no credentials.
 
-The form uses FormSubmit's `_honey` honeypot field. Configure and test the provider's spam controls, email delivery and data handling before relying on the form. The privacy notice should reflect the provider's current practices and the business's retention arrangements.
+Leave FormSubmit's default CAPTCHA protection enabled. Configure and test the provider's spam controls, email delivery and data handling before relying on the form. The privacy notice should reflect the provider's current practices and the business's retention arrangements.
 
 Do not request sensitive identity documents or detailed information about living relatives in the initial enquiry. Collect only what is needed and agree on a secure transfer method before sharing research materials.
 
