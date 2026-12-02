@@ -52,7 +52,7 @@
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
     const fields = form.querySelector('fieldset');
-    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+    const FORM_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`;
     const requestedPackage = new URLSearchParams(window.location.search).get('package');
     const packageField = form.querySelector('#package');
 
