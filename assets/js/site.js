@@ -67,7 +67,11 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (!form.reportValidity()) {
+        status.textContent = 'Please complete all required fields and accept the privacy terms.';
+        status.classList.add('error');
+        return;
+      }
 
       if (!FORM_ENDPOINT.startsWith('https://')) {
         status.textContent = `The form endpoint must use HTTPS. Please email ${CONTACT_EMAIL} for help.`;
