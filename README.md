@@ -20,7 +20,7 @@ Then visit `http://localhost:8000`.
 4. Wait for the Pages deployment to finish. The project site URL will be shown in the Pages settings.
 5. Test the live home page and every navigation link. Add a custom domain in Pages settings if desired, then configure the DNS records requested by GitHub.
 
-The site includes `.nojekyll` and a custom `404.html`. Update `sitemap.xml` and the canonical URLs in each page after confirming the final production domain. Keep HTTPS enabled.
+The site includes `.nojekyll` and a custom `404.html`. The `CNAME`, sitemap, robots directive and canonical URLs are configured for `https://www.beforeus.com.au/`; if the production host changes, update them together. Keep HTTPS enabled.
 
 ## Deploy to a commercial static host
 
@@ -30,7 +30,7 @@ The site has no build step: its publish directory is the repository root, and th
 2. Set the publish/output directory to the repository root. Leave build and install commands empty.
 3. Configure the provider's custom-domain DNS instructions and enable HTTPS before sharing the site.
 4. If the provider offers a not-found or error-page setting, select `404.html`.
-5. After deployment, test all ten pages, responsive navigation and the form on the provider's domain. Replace the placeholder canonical URLs and sitemap origin with that exact HTTPS domain.
+5. After deployment, test all ten pages, responsive navigation and the form on the provider's domain. Confirm the configured canonical host and sitemap match the live HTTPS domain.
 
 ## Enquiry form
 
@@ -44,7 +44,7 @@ Do not request sensitive identity documents or detailed information about living
 
 - The provided business contact email is `beforeusancestry@gmail.com`. Verify any other public business details and replace the privacy/form setup notices with the actual business and service information.
 - Confirm service scope, availability, turnaround estimates, pricing and applicable terms. Package descriptions intentionally do not promise a fixed price or result.
-- The primary production domain is `https://beforeus.com.au/`. The sitemap and canonical URLs use this apex domain.
+- The primary production domain is `https://www.beforeus.com.au/`. The `CNAME`, sitemap, robots directive and canonical URLs use this host.
 - Check that image-hosting choices, form-provider terms and the privacy statement suit the business. The hero image is stored locally in `assets/images/hero-writing.jpg`.
 - Check the deployed site on current desktop and mobile browsers, and submit a test enquiry after form setup.
 
