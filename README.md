@@ -40,10 +40,6 @@ Leave FormSubmit's default CAPTCHA protection enabled. Configure and test the pr
 
 Do not request sensitive identity documents or detailed information about living relatives in the initial enquiry. Collect only what is needed and agree on a secure transfer method before sharing research materials.
 
-## Google Analytics 4
-
-Analytics is inactive until a GA4 web stream is created and its Measurement ID is configured. To enable it, replace the empty `GA4_MEASUREMENT_ID` value in `assets/js/analytics.js` with the stream ID (format `G-XXXXXXXXXX`), then deploy the updated site. The shared loader will add Google Analytics to every page only when the ID is valid. Confirm activity in the GA4 Realtime report, and update the privacy notice and review any applicable consent requirements before activation.
-
 ## Before launch
 
 - The provided business contact email is `beforeusancestry@gmail.com`. Verify any other public business details and replace the privacy/form setup notices with the actual business and service information.
