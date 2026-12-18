@@ -40,6 +40,10 @@ Leave FormSubmit's default CAPTCHA protection enabled. Configure and test the pr
 
 Do not request sensitive identity documents or detailed information about living relatives in the initial enquiry. Collect only what is needed and agree on a secure transfer method before sharing research materials.
 
+## Google Analytics 4
+
+The GA4 web stream ID is `16575949060`, and its measurement ID is `G-JY8VKTC5JB`. The site loads Google Analytics 4 on every page using the measurement ID configured in `assets/js/analytics.js`; the numeric stream ID is an Analytics admin reference and is not used by the browser tag. Check the GA4 Realtime report after deployment to confirm incoming activity. The privacy notice describes the analytics data collection; review it and any applicable consent requirements against the business's actual practices.
+
 ## Before launch
 
 - The provided business contact email is `beforeusancestry@gmail.com`. Verify any other public business details and replace the privacy/form setup notices with the actual business and service information.
