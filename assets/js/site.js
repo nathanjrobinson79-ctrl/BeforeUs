@@ -56,6 +56,11 @@
     const requestedPackage = new URLSearchParams(window.location.search).get('package');
     const packageField = form.querySelector('#package');
 
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+      status.textContent = 'Thank you. Your enquiry has been sent.';
+      status.classList.remove('error');
+    }
+
     if (fields) fields.disabled = false;
 
     if (requestedPackage && packageField) {
@@ -97,15 +102,28 @@
           body: formData,
           headers: { Accept: 'application/json' }
         });
-        const result = await response.json();
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (error) {
+          result = null;
+        }
         if (!response.ok || !result || typeof result !== 'object' ||
             (result.success !== true && result.success !== 'true')) {
+          if (response.status >= 500) {
+            form.submit();
+            return;
+          }
           const providerMessage = result && typeof result.message === 'string' ? result.message.trim() : '';
           throw new Error(providerMessage || 'The email service did not accept your enquiry.');
         }
         form.reset();
         status.textContent = 'Thank you. Your enquiry has been sent.';
       } catch (error) {
+        if (error instanceof TypeError) {
+          form.submit();
+          return;
+        }
         const reason = error instanceof Error ? ` ${error.message}` : '';
         status.textContent = `We could not confirm delivery.${reason} Please try again later or email ${CONTACT_EMAIL} instead.`;
         status.classList.add('error');

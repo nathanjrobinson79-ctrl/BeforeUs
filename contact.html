@@ -20,11 +20,13 @@
         <div><h3>Please keep it private</h3><p>Do not include identity documents, financial details, or sensitive information about living relatives in this initial enquiry.</p></div>
         <div class="callout"><h3>Your information</h3><p>Submitting this form sends your enquiry directly to Before Us. Do not include sensitive details about living relatives.</p></div>
       </aside>
-      <form id="enquiry-form" method="post" novalidate>
+      <form id="enquiry-form" method="post" action="https://formsubmit.co/beforeusancestry@gmail.com" novalidate>
         <noscript><p class="callout">The form is disabled when JavaScript is unavailable. Use the business’s verified contact details to enquire.</p></noscript>
         <fieldset class="form-grid" disabled>
           <input type="hidden" name="_subject" value="Website enquiry">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://www.beforeus.com.au/contact.html?sent=1">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
           <div class="form-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
           <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
           <div class="form-field full"><label for="interest">What would you like to explore?</label><select id="interest" name="interest" required><option value="">Choose an area</option><option>Family-tree research</option><option>Family-history narrative</option><option>Historical-record search</option><option>Research review</option><option>Heirloom history book</option><option>Not sure yet</option></select></div>
